@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ArchE Live Gate Coach</title>
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #152018;
+      color: #f3f0e6;
+      padding: 1.25rem;
+      line-height: 1.45;
+    }
+    a { color: #f5c56b; }
+    code { background: rgba(0,0,0,.35); padding: .1rem .35rem; border-radius: 4px; }
+    .card {
+      max-width: 28rem;
+      margin: 0 auto;
+      border: 1px solid rgba(245,197,107,.35);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      background: rgba(255,248,230,.06);
+    }
+    button {
+      width: 100%;
+      min-height: 3.1rem;
+      margin-top: .75rem;
+      border-radius: 12px;
+      border: 1px solid #f5c56b;
+      background: #e08a1e;
+      color: #1a1205;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p style="letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:#f5c56b;margin:0 0 .35rem">ArchE · Live Gate</p>
+    <h1 style="font-size:1.35rem;margin:0 0 .55rem">Opening phone coach…</h1>
+    <p id="msg">Resolving live API origin (same hybrid pattern as portfolio / dutch-settlement).</p>
+    <p class="meta" id="detail" style="color:#b9b49f;font-size:.88rem"></p>
+    <button type="button" id="go" hidden>Open Live Gate</button>
+  </div>
+  <script>
+    // GitHub Pages cannot host the Flask session API. This static door loads
+    // live-gate-target.json (retargeted like portfolio live-api.json) and sends
+    // the phone to {public_url}/live-gate on the live viewer/tunnel.
+    var FALLBACK_ORIGIN = "";
+    var q = location.search || "";
+    function withQuery(url) {
+      if (!q) return url;
+      return url.indexOf("?") >= 0 ? url + "&" + q.slice(1) : url + q;
+    }
+    function go(origin) {
+      var o = String(origin || "").replace(/\/$/, "");
+      if (!o) {
+        document.getElementById("msg").textContent =
+          "No live origin yet. On the ArchE PC: bind viewer 0.0.0.0:17888, set ARCHE_THOUGHT_VIEWER_PUBLIC_BASE (LAN or ngrok/cloudflared), then publish live-gate-target.json.";
+        return;
+      }
+      var dest = withQuery(o + "/live-gate");
+      document.getElementById("detail").textContent = dest;
+      document.getElementById("go").hidden = false;
+      document.getElementById("go").onclick = function () { location.href = dest; };
+      location.replace(dest);
+    }
+    fetch("live-gate-target.json?cb=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (j) {
+        FALLBACK_ORIGIN = (j && (j.public_url || j.origin)) || "";
+        document.getElementById("msg").textContent = "Live origin found — opening coach.";
+        go(FALLBACK_ORIGIN);
+      })
+      .catch(function () {
+        document.getElementById("msg").textContent =
+          "Could not load live-gate-target.json. Use LAN URL http://&lt;PC-IP&gt;:17888/live-gate or retarget the Pages JSON.";
+      });
+  </script>
+  <!-- Hybrid Pages door; mirror to imndevmodeai.github.io/live-gate.html + live-gate-target.json -->
+</body>
+</html>

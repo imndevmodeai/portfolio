@@ -1,0 +1,17 @@
+{
+  "service": "live_gate_walkthrough",
+  "public_url": "http://192.168.1.145:17888",
+  "ui_path": "/live-gate",
+  "api_prefix": "/api/live_gate",
+  "permalink": "https://imndevmodeai.github.io/live-gate.html",
+  "pattern": "github_pages_static_shell_plus_live_flask_api",
+  "note": "GitHub Pages hosts only the redirect/shell. Session + TTS + evidence stay on the thought-map viewer (LAN / ngrok / cloudflared). Retarget public_url when the tunnel or LAN IP changes \u2014 same as portfolio/live-api.json and dutch-settlement-target.json.",
+  "retarget_like": [
+    "scripts/live_gate_permanent_links.py",
+    "scripts/align_thought_viewer_public_base.py",
+    "ARCHE_THOUGHT_VIEWER_PUBLIC_BASE"
+  ],
+  "updated_utc": "2026-12-05T14:28:02Z",
+  "source": "live_gate_permanent_links.py",
+  "mirror": "https://imndevmodeai.github.io/portfolio/live-gate.html"
+}
