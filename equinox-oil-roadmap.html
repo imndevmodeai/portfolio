@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>2011 Equinox — Oil pressure / tick roadmap</title>
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <style>
+    :root {
+      --bg: #121a14;
+      --ink: #f3f0e6;
+      --muted: #b9b49f;
+      --accent: #e08a1e;
+      --line: rgba(245,197,107,.35);
+      --ok: #6fbf73;
+    }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(224,138,30,.18), transparent 55%),
+        linear-gradient(180deg, #1a241c 0%, var(--bg) 40%);
+      color: var(--ink);
+      padding: 1rem 1rem 3rem;
+      line-height: 1.45;
+    }
+    h1 { font-size: 1.45rem; margin: .2rem 0 .55rem; font-weight: 700; }
+    .eyebrow { letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--accent); margin: 0; }
+    .card {
+      max-width: 36rem;
+      margin: 0 auto 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+      background: rgba(255,248,230,.05);
+    }
+    a { color: #f5c56b; }
+    code { background: rgba(0,0,0,.35); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+    .muted { color: var(--muted); font-size: .92rem; }
+    button, .btn {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 3rem;
+      margin-top: .65rem;
+      border-radius: 12px;
+      border: 1px solid #f5c56b;
+      background: var(--accent);
+      color: #1a1205;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-align: center;
+      text-decoration: none;
+      padding: .7rem .8rem;
+      cursor: pointer;
+    }
+    button.secondary, .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+    }
+    label.step {
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+      padding: .55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      cursor: pointer;
+    }
+    label.step:last-child { border-bottom: 0; }
+    label.step input { margin-top: .25rem; width: 1.15rem; height: 1.15rem; accent-color: var(--ok); }
+    label.step.done span { text-decoration: line-through; opacity: .72; }
+    #status { min-height: 1.4rem; font-size: .88rem; color: var(--muted); margin-top: .5rem; }
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .15rem .55rem;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-right: .35rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p class="eyebrow">ArchE · Equinox GFLW roadmap</p>
+    <h1>2011 Equinox 3.0L — oil light + tick</h1>
+    <p class="muted">
+      Public phone checklist. Checkoffs sync into the live Guided Fulfillment session when the
+      ArchE PC API is reachable. This Pages shell never needs a LAN URL in Telegram —
+      it loads <code>equinox-roadmap-target.json</code> (same hybrid as live-gate).
+    </p>
+    <p>
+      <span class="pill">Instrument-first</span>
+      <span class="pill">No hard-drive until PSI known</span>
+      <span class="pill">OEM filter / SI stance</span>
+    </p>
+    <div id="status">Resolving live API origin…</div>
+    <a class="btn" id="openCoach" href="https://imndevmodeai.github.io/live-gate.html">Open Live Gate coach</a>
+    <button type="button" class="secondary" id="syncBtn" hidden>Sync checked steps → GFLW</button>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.1rem;margin:0 0 .4rem">Diagnose → repair (checkable)</h2>
+    <p class="muted" style="margin-top:0">Order matters. Kill or confirm real low oil pressure (H1) before parts spray.</p>
+    <div id="steps"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="font-size:1.1rem;margin:0 0 .4rem">Official OEM / R2R stance</h2>
+    <ul class="muted">
+      <li>Public bulletin family (NHTSA): <strong>10-06-01-003C</strong> — wrong/aftermarket filter debris → lifter gallery.</li>
+      <li>Timing-chain family: <strong>12-06-01-009</strong> — evidence after pressure map, not first wrench.</li>
+      <li>Full FSM / labor / wiring: Keyholder-owned <strong>ACDelco TDS</strong> Service Information (paid). ArchE does not hold ASE; access is under Keyholder authority after credentials.</li>
+      <li>Cheapest confirm still: Scanner oil PSI + mechanical gauge at sender. Manuals refine charts / filter PN.</li>
+    </ul>
+  </div>
+
+  <script>
+    var WT = "equinox_2011_3l_oil_pressure_tick";
+    var STORAGE_KEY = "equinox_roadmap_checks_v1";
+    var origin = "";
+    var STEPS = [
+      { id: "safety_standing_order", title: "Safety ack — no hard-drive / no WOT / no flash until PSI verified" },
+      { id: "prep_dipstick", title: "Dipstick — park level; photo if mark ambiguous" },
+      { id: "gate_oil_level", title: "Oil level gate — FULL before Scanner (correct viscosity / dexos)" },
+      { id: "prep_rpo", title: "VIN 8th digit / SPID → LF1 or LFW (easier than hood hunt)" },
+      { id: "prep_install_vcm_suite", title: "Install official VCM Suite — Scanner only (no flash)" },
+      { id: "prep_add_channels", title: "Add P0 oil-pressure channels + RPM/ECT" },
+      { id: "measure_idle_log", title: "Idle log → export CSV / Telegram readings" },
+      { id: "measure_rpm_sweep", title: "Park RPM sweep (~2k) — pressure must rise vs idle" },
+      { id: "gate_scanner_pressure", title: "Gate Scanner PSI — or go mechanical gauge if PID dead" },
+      { id: "measure_mechanical_gauge", title: "Mechanical gauge at sender (Tier A when Scanner PID lies)" },
+      { id: "confirm_h1_killed", title: "H1 killed (pressure OK) OR H1 confirmed (real low) — branch" },
+      { id: "repair_h1_oil_filter", title: "If H1: OEM-spec ACDelco filter + correct oil; re-measure" },
+      { id: "repair_h2_oil_filter_service", title: "If pressure OK + tick: H2 gallery/filter debris path (10-06-01-003)" },
+      { id: "repair_h4_chain_evidence", title: "Only with evidence: H4 timing-chain family 12-06-01-009" },
+      { id: "oem_si_subscribe", title: "Optional R2R: Keyholder opens ACDelco TDS SI (3-day $25) for FSM charts / filter PN" },
+      { id: "verify_done", title: "Verify done — drive limits match evidence" }
+    ];
+
+    function loadChecks() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveChecks(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+    function render() {
+      var map = loadChecks();
+      var root = document.getElementById("steps");
+      root.innerHTML = "";
+      STEPS.forEach(function (s) {
+        var lab = document.createElement("label");
+        lab.className = "step" + (map[s.id] ? " done" : "");
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!map[s.id];
+        cb.onchange = function () {
+          var m = loadChecks();
+          m[s.id] = cb.checked;
+          saveChecks(m);
+          lab.className = "step" + (cb.checked ? " done" : "");
+          maybeEnableSync();
+        };
+        var span = document.createElement("span");
+        span.textContent = s.title;
+        lab.appendChild(cb);
+        lab.appendChild(span);
+        root.appendChild(lab);
+      });
+      maybeEnableSync();
+    }
+    function maybeEnableSync() {
+      document.getElementById("syncBtn").hidden = !origin;
+    }
+    function setStatus(msg) {
+      document.getElementById("status").textContent = msg;
+    }
+    function withQuery(url) {
+      var q = location.search || "";
+      if (!q) return url;
+      return url.indexOf("?") >= 0 ? url + "&" + q.slice(1) : url + q;
+    }
+    // Gate key from ?k= (Telegram /links) or the one /go/ already saved in this browser.
+    // Reads are public through the tunnel; checkoff POSTs need the key (sent as Bearer).
+    var qs = new URLSearchParams(location.search);
+    var KEY = qs.get("k");
+    try { if (KEY) localStorage.setItem("arche_k", KEY); else KEY = localStorage.getItem("arche_k"); } catch (e) {}
+    var lanUrl = "";
+    function api(path) { return origin + "/api/live_gate/session/" + encodeURIComponent(WT) + path; }
+    function authHeaders(json) {
+      var h = {};
+      if (json) h["Content-Type"] = "application/json";
+      if (KEY) h["Authorization"] = "Bearer " + KEY;
+      return h;
+    }
+    function pickHttps(j) {
+      var pub = String((j && (j.public_url || j.origin)) || "").replace(/\/$/, "");
+      if (!lanUrl) lanUrl = String((j && j.lan_url) || (pub.indexOf("http://") === 0 ? pub : "")).replace(/\/$/, "");
+      // Only an https origin may be fetched from this https page (mixed content otherwise).
+      return pub.indexOf("https://") === 0 ? pub : "";
+    }
+    function resolveOrigin() {
+      return fetch("equinox-roadmap-target.json?cb=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (j) {
+          origin = pickHttps(j);
+          if (!origin) {
+            return fetch("live-gate-target.json?cb=" + Date.now(), { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+              .then(function (j2) { origin = pickHttps(j2); })
+              .catch(function () {});
+          }
+        })
+        .catch(function () { origin = ""; })
+        .then(function () {
+          if (!origin) return false;
+          return fetch(origin + "/api/live_gate/status?cb=" + Date.now(), { cache: "no-store", mode: "cors" })
+            .then(function (r) { return r.ok; })
+            .catch(function () { return false; });
+        })
+        .then(function (up) {
+          var coach = document.getElementById("openCoach");
+          coach.href = withQuery("https://imndevmodeai.github.io/live-gate.html");
+          if (origin && up) {
+            setStatus("Live API reachable over https. Checklist works offline; Sync posts checkoffs into GFLW" + (KEY ? "." : " (needs the gate key: open this page once with ?k= from Telegram /links)."));
+          } else {
+            origin = "";
+            setStatus("Checklist is usable offline. Live sync waits for the https tunnel (PC asleep or URL rotating)." + (lanUrl ? " On home Wi-Fi: " + lanUrl + "/live-gate" : ""));
+          }
+          maybeEnableSync();
+        });
+    }
+    function getSession() {
+      return fetch(api("?cb=" + Date.now()), { cache: "no-store", mode: "cors" })
+        .then(function (r) { return r.json(); });
+    }
+    function postCheckoff(nodeId) {
+      return fetch(api("/evidence"), {
+        method: "POST",
+        mode: "cors",
+        headers: authHeaders(true),
+        body: JSON.stringify({
+          node_id: nodeId,
+          modality: "checkbox",
+          evidence: {
+            source: "equinox_roadmap_pages_shell",
+            checked: true,
+            node_id: nodeId,
+            note: "Phone roadmap checkoff"
+          }
+        })
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, code: r.status, body: j }; }); });
+    }
+    document.getElementById("syncBtn").onclick = function () {
+      if (!origin) {
+        setStatus("No live https origin — open Live Gate when the PC viewer is up.");
+        return;
+      }
+      var map = loadChecks();
+      if (!STEPS.some(function (s) { return map[s.id]; })) {
+        setStatus("Nothing checked yet.");
+        return;
+      }
+      // The evidence API records against the session's CURRENT node. Only post when the current node is
+      // one the Keyholder checked here, then re-read; stop at the first unchecked node.
+      var okCount = 0;
+      setStatus("Syncing checkoffs that match the live session's current step…");
+      function step(n) {
+        if (n > STEPS.length) return Promise.resolve("limit");
+        return getSession().then(function (v) {
+          var cur = v && v.session && v.session.current_node_id;
+          if (!cur || !map[cur]) return "stopped at " + (cur || "unknown step");
+          return postCheckoff(cur).then(function (res) {
+            if (res.code === 401) return "gate key needed (open with ?k= from Telegram /links)";
+            if (!res.ok) return "server refused " + cur + " (" + res.code + ")";
+            okCount += 1;
+            return step(n + 1);
+          });
+        });
+      }
+      // reset:false — a bare POST /start defaults to reset and would wipe the live session.
+      fetch(api("/start"), { method: "POST", mode: "cors", headers: authHeaders(true), body: JSON.stringify({ reset: false }) })
+        .then(function (r) {
+          if (r.status === 401) return "gate key needed (open with ?k= from Telegram /links)";
+          return step(1);
+        })
+        .catch(function () { return "network error"; })
+        .then(function (why) {
+          setStatus("Synced " + okCount + " checkoff(s); " + why + ". Open Live Gate coach for the spoken next step.");
+        });
+    };
+    render();
+    resolveOrigin();
+  </script>
+</body>
+<!-- pages-deploy-bump 20261206T2308Z -->
+</html>
