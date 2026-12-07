@@ -1,6 +1,6 @@
 {
   "service": "live_gate_walkthrough",
-  "public_url": "https://faces-locked-paintings-virtually.trycloudflare.com",
+  "public_url": "https://shake-sets-ericsson-belle.trycloudflare.com",
   "ui_path": "/live-gate",
   "api_prefix": "/api/live_gate",
   "permalink": "https://imndevmodeai.github.io/live-gate.html",
@@ -11,7 +11,7 @@
     "scripts/align_thought_viewer_public_base.py",
     "ARCHE_THOUGHT_VIEWER_PUBLIC_BASE"
   ],
-  "updated_utc": "2026-12-07T05:15:34Z",
+  "updated_utc": "2026-12-07T13:33:20Z",
   "source": "live_gate_permanent_links.py",
   "mirror": "https://imndevmodeai.github.io/portfolio/live-gate.html",
   "lan_url": "http://192.168.13.145:17888"
