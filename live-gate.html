@@ -45,40 +45,69 @@
     <p id="msg">Resolving live API origin (same hybrid pattern as portfolio / dutch-settlement).</p>
     <p class="meta" id="detail" style="color:#b9b49f;font-size:.88rem"></p>
     <button type="button" id="go" hidden>Open Live Gate</button>
+    <button type="button" id="lan" hidden style="background:transparent;color:#f3f0e6">Open on home Wi-Fi (LAN)</button>
   </div>
   <script>
     // GitHub Pages cannot host the Flask session API. This static door loads
-    // live-gate-target.json (retargeted like portfolio live-api.json) and sends
-    // the phone to {public_url}/live-gate on the live viewer/tunnel.
-    var FALLBACK_ORIGIN = "";
-    var q = location.search || "";
-    function withQuery(url) {
-      if (!q) return url;
-      return url.indexOf("?") >= 0 ? url + "&" + q.slice(1) : url + q;
+    // live-gate-target.json and sends the phone to the https cloudflared tunnel
+    // (public_url, retargeted by arche-public-tunnels.service on every new URL).
+    // lan_url is a top-level navigation fallback for home Wi-Fi only: an https page
+    // never fetches http (mixed content), it just links to it.
+    // Gate key: ?k= (from Telegram /links) is remembered in this browser and forwarded
+    // to the tunnel, which turns it into a cookie so checkoffs (POST) are accepted.
+    var qs = new URLSearchParams(location.search);
+    var k = qs.get("k");
+    try { if (k) localStorage.setItem("arche_k", k); else k = localStorage.getItem("arche_k"); } catch (e) {}
+    qs.delete("k");
+    function dest(origin, withKey) {
+      var p = new URLSearchParams(qs.toString());
+      if (withKey && k) p.set("k", k);
+      var s = p.toString();
+      return String(origin).replace(/\/$/, "") + "/live-gate" + (s ? "?" + s : "");
     }
-    function go(origin) {
-      var o = String(origin || "").replace(/\/$/, "");
-      if (!o) {
-        document.getElementById("msg").textContent =
-          "No live origin yet. On the ArchE PC: bind viewer 0.0.0.0:17888, set ARCHE_THOUGHT_VIEWER_PUBLIC_BASE (LAN or ngrok/cloudflared), then publish live-gate-target.json.";
-        return;
-      }
-      var dest = withQuery(o + "/live-gate");
-      document.getElementById("detail").textContent = dest;
-      document.getElementById("go").hidden = false;
-      document.getElementById("go").onclick = function () { location.href = dest; };
-      location.replace(dest);
+    function msg(t) { document.getElementById("msg").textContent = t; }
+    function probe(origin, ms) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms);
+      return fetch(origin + "/api/live_gate/status?cb=" + Date.now(), { cache: "no-store", mode: "cors", signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { clearTimeout(timer); return r.ok; })
+        .catch(function () { clearTimeout(timer); return false; });
+    }
+    function showLan(lan) {
+      if (!lan) return;
+      var b = document.getElementById("lan");
+      b.hidden = false;
+      b.onclick = function () { location.href = dest(lan, false); };
     }
     fetch("live-gate-target.json?cb=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (j) {
-        FALLBACK_ORIGIN = (j && (j.public_url || j.origin)) || "";
-        document.getElementById("msg").textContent = "Live origin found — opening coach.";
-        go(FALLBACK_ORIGIN);
+        var pub = String((j && (j.public_url || j.origin)) || "").replace(/\/$/, "");
+        var lan = String((j && j.lan_url) || "").replace(/\/$/, "");
+        if (!lan && pub.indexOf("http://") === 0) lan = pub;
+        var tunnel = pub.indexOf("https://") === 0 ? pub : "";
+        if (!tunnel) {
+          msg("No https tunnel published yet. On home Wi-Fi use the LAN button.");
+          showLan(lan);
+          return;
+        }
+        msg("Checking the live tunnel…");
+        probe(tunnel, 7000).then(function (up) {
+          var d = dest(tunnel, true);
+          document.getElementById("detail").textContent = dest(tunnel, false);
+          document.getElementById("go").hidden = false;
+          document.getElementById("go").onclick = function () { location.href = d; };
+          showLan(lan);
+          if (up) {
+            msg("Live tunnel up — opening coach.");
+            location.replace(d);
+          } else {
+            msg("Tunnel did not answer (PC asleep, or the URL is rotating — retry in a minute). On home Wi-Fi use the LAN button.");
+          }
+        });
       })
       .catch(function () {
-        document.getElementById("msg").textContent =
-          "Could not load live-gate-target.json. Use LAN URL http://&lt;PC-IP&gt;:17888/live-gate or retarget the Pages JSON.";
+        msg("Could not load live-gate-target.json. On home Wi-Fi open http://<PC-IP>:17888/live-gate.");
       });
   </script>
   <!-- Hybrid Pages door; mirror to imndevmodeai.github.io/live-gate.html + live-gate-target.json -->

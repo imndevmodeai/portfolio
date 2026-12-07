@@ -1,17 +1,18 @@
 {
   "service": "live_gate_walkthrough",
-  "public_url": "http://192.168.1.145:17888",
+  "public_url": "https://faces-locked-paintings-virtually.trycloudflare.com",
   "ui_path": "/live-gate",
   "api_prefix": "/api/live_gate",
   "permalink": "https://imndevmodeai.github.io/live-gate.html",
   "pattern": "github_pages_static_shell_plus_live_flask_api",
-  "note": "GitHub Pages hosts only the redirect/shell. Session + TTS + evidence stay on the thought-map viewer (LAN / ngrok / cloudflared). Retarget public_url when the tunnel or LAN IP changes \u2014 same as portfolio/live-api.json and dutch-settlement-target.json.",
+  "note": "GitHub Pages hosts only the redirect/shell. Session + TTS + evidence stay on the thought-map viewer. public_url is the https cloudflared tunnel (arche-public-tunnels.service, service live_gate) and is retargeted on every new URL; lan_url is the home Wi-Fi fallback for navigation only.",
   "retarget_like": [
     "scripts/live_gate_permanent_links.py",
     "scripts/align_thought_viewer_public_base.py",
     "ARCHE_THOUGHT_VIEWER_PUBLIC_BASE"
   ],
-  "updated_utc": "2026-12-05T14:28:02Z",
+  "updated_utc": "2026-12-07T05:15:34Z",
   "source": "live_gate_permanent_links.py",
-  "mirror": "https://imndevmodeai.github.io/portfolio/live-gate.html"
+  "mirror": "https://imndevmodeai.github.io/portfolio/live-gate.html",
+  "lan_url": "http://192.168.13.145:17888"
 }
