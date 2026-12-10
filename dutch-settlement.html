@@ -8,15 +8,13 @@
 <p id="msg">Opening the hunt coach map&hellip;</p>
 <script>
 var FALLBACK_ORIGIN = "https://latitude-occupied-borders-reduced.trycloudflare.com";
-var UPDATED = "2026-12-09T12:03:48Z";
+var UPDATED = "2026-12-10T12:09:38Z";
+var SHARE = "?token=F-5mbhY5CT66pJRivF5L_rGb";
 var q = location.search || "";
 function go(origin) {
-  if (q.indexOf("token=") >= 0) { var o = String(origin); if (o.slice(-1) === '/') o = o.slice(0, -1); location.replace(o + "/" + q); }
-  else {
-    document.getElementById("msg").innerHTML =
-      "This link needs the share token BJ sent. Open it as "
-      + "<code>dutch-settlement.html?token=YOUR_TOKEN</code>.";
-  }
+  if (q.indexOf("token=") < 0 && SHARE) { q = SHARE; }
+  var o = String(origin); if (o.slice(-1) === '/') o = o.slice(0, -1);
+  location.replace(o + "/" + q);
 }
 // Prefer live target JSON (cache-busted) so a sticky CDN copy of this HTML cannot keep a dead tunnel.
 fetch("dutch-settlement-target.json?cb=" + Date.now(), { cache: "no-store" })
@@ -24,5 +22,5 @@ fetch("dutch-settlement-target.json?cb=" + Date.now(), { cache: "no-store" })
   .then(function (j) { go((j && j.public_url) || FALLBACK_ORIGIN); })
   .catch(function () { go(FALLBACK_ORIGIN); });
 </script>
-<!-- permanent-link redirect; target regenerated 2026-12-09T12:03:48Z by hunt_coach_permanent_links.py; token never stored here -->
+<!-- permanent-link redirect; target regenerated 2026-12-10T12:09:38Z by hunt_coach_permanent_links.py; the shared link opens the map -->
 </body></html>
