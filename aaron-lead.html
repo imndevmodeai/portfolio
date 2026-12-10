@@ -6,12 +6,10 @@
 <p id="msg">Opening the leadership map&hellip;</p>
 <script>
 var ORIGIN = "https://folk-hazardous-names-purple.trycloudflare.com";
+var SHARE = "?token=DFgVxx7zYrlbCXqAYgSW-N73";
 var q = location.search || "";
-if (q.length > 1) { location.replace(ORIGIN + "/lead" + q); }
-else {
-  document.getElementById("msg").innerHTML =
-    "This link needs your desk token. Use it as <code>aaron-lead.html?token=YOUR_TOKEN</code> — the same token as before; it survives link changes.";
-}
+if (q.indexOf("token=") < 0 && SHARE) { q = SHARE; }
+location.replace(ORIGIN + "/lead" + q);
 </script>
-<!-- permanent-link redirect; target regenerated 2026-12-09T13:07:35Z by aaron_catalog_permanent_links.py; token never stored here -->
+<!-- permanent-link redirect; target regenerated 2026-12-10T12:09:34Z by aaron_catalog_permanent_links.py; the shared link opens the map -->
 </body></html>
