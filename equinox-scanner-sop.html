@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>2011 Equinox — Scanner laptop click-path</title>
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #121a14; color: #f3f0e6; padding: 1rem 1rem 3rem; line-height: 1.45; }
+    main { max-width: 40rem; margin: 0 auto; }
+    a { color: #f5c56b; }
+    .card { border: 1px solid rgba(245,197,107,.35); border-radius: 14px; padding: 1rem 1.1rem; margin: 0 0 1rem; background: rgba(255,248,230,.05); }
+    .warn { color: #f5c56b; font-weight: 650; }
+    li { margin: .35rem 0; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="warn">Scanner only · no flash · no wide-open throttle · no hard drive</p>
+  <h1>Work laptop Scanner path</h1>
+  <div class="card">
+    <ol>
+      <li>Park level. Engine off about five minutes if you can. Read the dipstick. Photo if the mark is unclear.</li>
+      <li>Write LF1 or LFW if the sticker is readable. If it is not, read the VIN eighth character.</li>
+      <li>On the work Windows laptop, download official VCM Suite from <a href="https://www.hptuners.com/downloads/">hptuners.com/downloads</a>. Install it. Accept the MPVI USB drivers.</li>
+      <li>Plug the MPVI USB into the laptop. The interface stays in the Equinox.</li>
+      <li>Open VCM Scanner, not Editor. If the interface is not seen, use Help, then Resync Interface, with internet once.</li>
+      <li>Key on, engine off. Read current, pending, and history codes plus freeze frames. Do not clear codes.</li>
+      <li>Add Engine Oil Pressure, Oil Pressure Switch or Low Oil Pressure, Engine RPM, coolant temperature, and load. Also add cams, misfire counters if listed, and vehicle speed. Skip AFM channels. This 3.0L has no AFM.</li>
+      <li>Start and idle 90 to 120 seconds, warm if practical. Then in Park, raise RPM smoothly through about 1,000, 1,500, and 2,000. Hold each briefly. Do not hold 2,000 RPM for a long stretch, and do not floor it.</li>
+      <li>Save the log and export CSV. Send the CSV as a Telegram document, not only a screenshot. Caption the RPO, dipstick, codes, oil light, tick, and whether smoke appeared.</li>
+      <li>If the oil-pressure number stays at zero, say so. That matches the November 25 file. The mechanical gauge is the pressure instrument that can kill or confirm H1.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <p><a href="https://imndevmodeai.github.io/equinox-bay-now.html">Back to bay now</a></p>
+    <p><a href="https://imndevmodeai.github.io/equinox-field-manual.html">Parking-lot field manual</a></p>
+    <p><a href="https://imndevmodeai.github.io/equinox-oil-roadmap.html">Oil pressure roadmap</a></p>
+  </div>
+</main>
+</body>
+</html>
