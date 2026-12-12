@@ -1,7 +1,7 @@
 {
   "service": "equinox_oil_roadmap",
   "walkthrough_id": "equinox_2011_3l_oil_pressure_tick",
-  "public_url": "https://amendments-occupation-greater-measures.trycloudflare.com",
+  "public_url": "https://protect-occasional-exclude-ethics.trycloudflare.com",
   "lan_url": "http://192.168.13.145:17888",
   "ui_path": "/live-gate",
   "api_prefix": "/api/live_gate",
@@ -10,6 +10,6 @@
   "live_gate_permalink": "https://imndevmodeai.github.io/live-gate.html",
   "pattern": "github_pages_static_checklist_plus_live_flask_api",
   "note": "GitHub Pages hosts the phone checklist shell. Checkoffs POST to the live viewer /api/live_gate through the https public_url (cloudflared tunnel, retargeted by arche-public-tunnels.service). lan_url is navigation-only on home Wi-Fi; an https page never fetches it (mixed content).",
-  "updated_utc": "2026-12-09T12:04:05Z",
+  "updated_utc": "2026-12-12T00:51:33Z",
   "source": "equinox_roadmap_permanent_links.py"
 }
