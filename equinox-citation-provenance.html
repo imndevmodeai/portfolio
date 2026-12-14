@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Equinox / VIN — scholarly citation provenance</title>
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #121a14; color: #f3f0e6; padding: 1rem 1rem 3rem; line-height: 1.45; }
+    main { max-width: 42rem; margin: 0 auto; }
+    a { color: #f5c56b; word-break: break-word; }
+    .card { border: 1px solid rgba(245,197,107,.35); border-radius: 14px; padding: 1rem 1.1rem; margin: 0 0 1rem; background: rgba(255,248,230,.05); }
+    .warn { color: #f5c56b; font-weight: 700; }
+    .ok { color: #9ad27a; font-weight: 650; }
+    h1 { font-size: 1.3rem; }
+    h2 { font-size: 1.05rem; margin-top: 0; }
+    code { font-size: 0.9em; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="warn">Sunday 2026-12-13 · primary sources only · no ArchE echo as terminal authority</p>
+  <h1>Citation provenance</h1>
+
+  <div class="card">
+    <h2>1. VIN photo you sent — what it is</h2>
+    <p class="warn">Michigan registration for a <strong>2005 CHEVROLET PICKUP</strong>, VIN <code>2GCEK13T451276513</code> — <strong>not</strong> a 2011 Equinox.</p>
+    <p>NHTSA vPIC (primary): <a href="https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/2GCEK13T451276513?format=json">DecodeVinValues JSON</a></p>
+    <p>Human decoder: <a href="https://vpic.nhtsa.dot.gov/decoder">vpic.nhtsa.dot.gov/decoder</a></p>
+    <p class="ok">Decoded clean: 2005 Silverado 1500, 4WD, engine <strong>LM7 5.3L V8</strong>. Equinox sandwich/PF63 cart is <strong>not</strong> VIN-confirmed by this document.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Equinox filter PF63 — primary</h2>
+    <p>2011 Equinox Owner Manual, Maintenance Replacement Parts: 3.0L V6 → GM <strong>89017525</strong> / ACDelco <strong>PF63</strong>.</p>
+    <p><a href="https://www.chevrolet.com/ownercenter/content/dam/gmownercenter/gmna/dynamic/manuals/2011/chevrolet/equinox/2011_chevrolet_equinox_owners.pdf">Official GM PDF</a></p>
+  </div>
+
+  <div class="card">
+    <h2>3. Oil 6.0 qt / 5W-30 — primary</h2>
+    <p>Same owner manual Capacities + Engine Oil chapters.</p>
+    <p>CHARM capacity corroboration: <a href="https://charm.li/Chevrolet/2011/Equinox%20AWD%20V6-3.0L/Repair%20and%20Diagnosis/Maintenance/Fluids/Engine%20Oil/Specifications/Capacity%20Specifications/">6.0 quarts (5.7 L)</a></p>
+  </div>
+
+  <div class="card">
+    <h2>4. PF63 thread / gasket — primary</h2>
+    <p>AutoZone PF63 specs: thread <strong>M22X1.5</strong>, gasket OD <strong>2.77 in</strong>.</p>
+    <p><a href="https://www.autozone.com/p/acdelco-gm-original-equipment-replacement-oil-filter-pf63/527741">AutoZone PF63</a></p>
+  </div>
+
+  <div class="card">
+    <h2>5. Sandwich plate — primary</h2>
+    <p>GlowShift GS-AF5: <strong>22mm×1.5</strong>, four <strong>1/8-27 NPT</strong>, gasket ≤ <strong>3"</strong>.</p>
+    <p><a href="https://www.glowshiftdirect.com/oil-filter-sandwich-adapter-22mm-1-5-thread/">GlowShift product page</a> · Amazon <a href="https://www.amazon.com/dp/B007SXL754">B007SXL754</a></p>
+    <p>Fit: 2.77" ≤ 3" (AutoZone ∩ GlowShift).</p>
+  </div>
+
+  <div class="card">
+    <h2>6. Gauge kit — retail primary for adapters</h2>
+    <p>Amazon <a href="https://www.amazon.com/dp/B0CQCY8Q2D">B0CQCY8Q2D</a> — listing includes <strong>1/8"×27 NPT</strong> adapter (matches plate ports).</p>
+  </div>
+
+  <div class="card">
+    <h2>7. When Equinox VIN arrives</h2>
+    <p>Paste into <a href="https://vpic.nhtsa.dot.gov/decoder">NHTSA decoder</a>. Engine digit <strong>5</strong> → LFW 3.0 in GM VIN tables filed with NHTSA:</p>
+    <p><a href="https://vpic.nhtsa.dot.gov/mid/home/displayfile/e1353447-2b54-43d9-ab2c-f797e96c3a46">GM VIN standard filing (MID)</a></p>
+  </div>
+
+  <div class="card">
+    <h2>Mom cart (Equinox class only)</h2>
+    <p><a href="https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B007SXL754&amp;Quantity.1=1&amp;ASIN.2=B0CQCY8Q2D&amp;Quantity.2=1">Plate + gauge cart</a> · <a href="https://imndevmodeai.github.io/equinox-mom-purchase-verify.html">Mom verify</a></p>
+    <p>Next: send <strong>Equinox</strong> VIN photo (dash or door), not the Silverado registration.</p>
+  </div>
+</main>
+</body>
+</html>
