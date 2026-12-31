@@ -4,7 +4,7 @@
   "public_url": "https://black-homework-officials-whilst.trycloudflare.com/",
   "embed_evidence": false,
   "note": "Evidence iframes stay on static SVG when API is cross-origin tunnel; custom brief uses fetch. GitHub Pages loads this file as live-api.json.",
-  "updated_utc": "2026-12-31T05:20:13Z",
+  "updated_utc": "2026-12-31T05:21:13Z",
   "source": "portfolio_live_permanent_links.py",
   "tunnel_kind": "cloudflared_quick",
   "unit": "resonantia-portfolio-live-tunnel.service",
